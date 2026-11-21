@@ -43,6 +43,9 @@ namespace SpacerGamer
         public bool rightHit = false;
         public bool centerHit = false;
         public bool leftHit = false;
+        public bool printRight = true;
+        public bool printCenter = true;
+        public bool printLeft = true;
         private static Texture2D pixel;
         public BoundingCircle centerScreen;
         public BoundingCircle rightScreen;
@@ -66,6 +69,11 @@ namespace SpacerGamer
         private Vector2 circleOffset = new Vector2(0f, 60f);
         private Vector2 rightCircleOffset = new Vector2(140f, 26f);
         private Vector2 leftCircleOffset = new Vector2(-140f, 26f);
+        private Texture2D leftWindow;
+        private Texture2D centerWindow;
+        private Texture2D rightWindow;
+            
+        
                 
         public MegaZornMothership(float spawnTimer, Vector2 position): base(position, spawnTimer, 24)
         {
@@ -80,6 +88,9 @@ namespace SpacerGamer
         public override void LoadContent(ContentManager content)
         {
             texture = content.Load<Texture2D>("MothershipSprite");
+            leftWindow = content.Load<Texture2D>("SideGlass");
+            centerWindow = content.Load<Texture2D>("CenterGlass");
+            rightWindow = content.Load<Texture2D>("SideGlass");
         }
         public void Hit()
         {
@@ -319,6 +330,16 @@ namespace SpacerGamer
             var source = new Rectangle(animationFrame * 32, 0, 32, 32);
             Vector2 origin = new Vector2(source.Width / 2f, source.Height / 2f);
             spriteBatch.Draw(texture, position, null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            
+            
+            if(!printLeft)spriteBatch.Draw(leftWindow, position + new Vector2 (145f, 125f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(leftWindow, position + new Vector2 (145f, 125f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            
+            if(!printRight)spriteBatch.Draw(rightWindow, position + new Vector2 (420f, 125f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(rightWindow, position + new Vector2 (420f, 125f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            
+            if(!printCenter)spriteBatch.Draw(centerWindow, position + new Vector2 (270f, 120f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(centerWindow, position + new Vector2 (270f, 120f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
 
             if (true)
             DrawCircle(spriteBatch, centerScreen.Center, centerScreen.Radius, Color.Red);

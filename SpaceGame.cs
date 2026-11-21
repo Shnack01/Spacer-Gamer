@@ -376,10 +376,16 @@ public class SpaceGame : Game, IParticleEmitter
                     bool laserHit = enemy is MegaZornMothership mzTarget
                         ? mzTarget.CollidesWith(missile.Bounds)
                         : missile.Bounds.CollidesWith(enemy.Bounds);
+                    if(enemy is MegaZornMothership mother)
+                    {
+                        if(mother.leftHit) mother.printLeft = false;
+                        if(mother.rightHit) mother.printRight = false;
+                        if(mother.centerHit) mother.printCenter = false;
+                    }
                     if (laserHit)
                     {
                     
-                        enemy.color = Color.Red;
+                        
                         enemy.Health--;
                         if(enemy.Health == 0) 
                         {
