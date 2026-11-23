@@ -342,7 +342,7 @@ public class SpaceGame : Game, IParticleEmitter
             {
                 if (enemy.Health == 0 || enemy.spawnTimer > 0) continue;
                 bool laserHit = enemy is MegaZornMothership mzTarget
-                    ? laser.Bounds.CollidesWith(mzTarget.HitBox)
+                    ? false
                     : laser.Bounds.CollidesWith(enemy.Bounds);
                 if (laserHit)
                 {
@@ -363,6 +363,17 @@ public class SpaceGame : Game, IParticleEmitter
                     
                     score += enemy.points;
                     break;
+                }
+                if(enemy is MegaZornMothership mega)
+                {
+                    if (laser.Bounds.CollidesWith(mega.leftScreen))
+                    {
+                        if(!mega.printLeft)
+                        {
+                            
+                        }
+                        while(true){}
+                    }
                 }
             }
         }

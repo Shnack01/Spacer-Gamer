@@ -24,6 +24,10 @@ namespace SpacerGamer
         public AttackingState state = AttackingState.Waiting;
         public Game game;
         private int attackNum = 0;
+        private const int WINDOW_HEALTH = 4;
+        private int leftHealt = WINDOW_HEALTH;
+        private int centerHealt = WINDOW_HEALTH;
+        private int rightHealt = WINDOW_HEALTH;
         private EnemyState enemyState = EnemyState.Spawning;
         private const float ANIMATION_SPEED = 0.1f;
         private double animationTimer;
@@ -103,6 +107,15 @@ namespace SpacerGamer
             leftHit   = other.CollidesWith(leftScreen);
             rightHit  = other.CollidesWith(rightScreen);
             return centerHit || leftHit || rightHit;
+        }
+        public bool AttackShip(int window)
+        {
+            if(window == 1 && leftHealt > 0)
+            {
+                leftHealt--;
+                return true;
+            }
+            return false;
         }
         public override void Update(GameTime gameTime, int wave)
         {
