@@ -174,3 +174,10 @@ C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Target.xnb
 c:\Users\User\source\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Missile.xnb
 C:\Users\User\source\repos\Spacer-Gamer\bin\Debug\net9.0\Content\CenterGlass.xnb
 C:\Users\User\source\repos\Spacer-Gamer\bin\Debug\net9.0\Content\SideGlass.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\CenterGlass.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\SideGlass.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\NewMotherShip.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\SideFleshAnimated.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\SpacerGamer.runtimeconfig.dev.json
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\CenterFlesh.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Exsplotion.xnb

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/User/source/repos/Spacer-Gamer/Content/SideGlass.png</SourceFile>
-  <SourceTime>2026-11-19T10:48:53.9072898-06:00</SourceTime>
-  <DestFile>C:/Users/User/source/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/SideGlass.xnb</DestFile>
-  <DestTime>2026-11-19T10:49:19.2903297-06:00</DestTime>
+  <SourceFile>C:/Users/Isaac/repos/Spacer-Gamer/Content/SideGlass.png</SourceFile>
+  <SourceTime>2026-11-18T21:58:37.3001816-06:00</SourceTime>
+  <DestFile>C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/SideGlass.xnb</DestFile>
+  <DestTime>2026-11-23T00:32:28.4323424-06:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-14T16:50:10-05:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

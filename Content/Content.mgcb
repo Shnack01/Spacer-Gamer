@@ -43,6 +43,19 @@
 /processorParam:Version=3.8.5.1
 /build:Boom7.wav
 
+#begin CenterFlesh.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:CenterFlesh.png
+
 #begin CenterGlass.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -81,6 +94,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:EnemyShipAnimated.png
+
+#begin Exsplotion.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:Exsplotion.png
 
 #begin FirstTileSet.tmx
 /importer:TiledTilemapImporter
@@ -142,7 +168,7 @@
 /processorParam:Version=3.8.5.1
 /build:Missile.png
 
-#begin MothershipSprite.png
+#begin NewMotherShip.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -153,7 +179,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
-/build:MothershipSprite.png
+/build:NewMotherShip.png
 
 #begin particle.png
 /importer:TextureImporter
@@ -180,6 +206,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:ShootingEnemyAnimated.png
+
+#begin SideFleshAnimated.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:SideFleshAnimated.png
 
 #begin SideGlass.png
 /importer:TextureImporter
@@ -246,4 +285,3 @@
 /processorParam:Version=3.8.5.1
 /build:TileSet v1.0.png
 
- 

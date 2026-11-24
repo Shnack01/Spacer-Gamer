@@ -82,7 +82,7 @@ public class SpaceGame : Game, IParticleEmitter
         new SingleShot(),
         new DeathRay()
     };
-    
+    public ExplosionParticle _explosion;
      
     private int score = 0;
 
@@ -108,6 +108,8 @@ public class SpaceGame : Game, IParticleEmitter
         ship.MissileFired+= MissileFired;
         _engineParticle = new EngineParticle(this, this);
         Components.Add(_engineParticle);
+        _explosion = new ExplosionParticle(this);
+        Components.Add(_explosion);
         foreach (var w in weapons)
             w.unlocked = w is SingleShot || playerData.UnlockedWeapons.Contains(w.GetType().Name);
         ship.weapon = weapons.FirstOrDefault(w => w.GetType().Name == playerData.EquippedWeapon) ?? ship.weapon;
@@ -163,9 +165,10 @@ public class SpaceGame : Game, IParticleEmitter
         score = 0;
         blinkTimer = 0f;
         MediaPlayer.Play(backGroundMisic);
-        _engineParticle = new EngineParticle(this, this);
-        
-        _engineParticle.color = Color.OrangeRed;
+        _engineParticle = new EngineParticle(this, this)
+        {
+            color = Color.OrangeRed
+        };
         Components.Add(_engineParticle);
         currentState = GameState.Playing;
         bossMusicPlaying = false;
@@ -353,7 +356,9 @@ public class SpaceGame : Game, IParticleEmitter
                     {
                         enemy.Destroyed = true;
                         boom.Play();
-                        if (enemy is Asteriod a){
+                        _explosion.Explode(enemy.Position);
+                        if (enemy is Asteriod a)
+                        {
                              a.DropHealth();
                         }
                     }
@@ -368,12 +373,40 @@ public class SpaceGame : Game, IParticleEmitter
                 {
                     if (laser.Bounds.CollidesWith(mega.leftScreen))
                     {
+                        //1 is for the left window, 2 is for the center window, 3 is for the right window, should just do a enum but i dont want to
                         if(!mega.printLeft)
                         {
-                            
+                            mega.AttackShip(1);//me when magic numbers\
+                            _explosion.Explode(mega.Position);
+
                         }
-                        while(true){}
+                        laser.used = true;
+                        
                     }
+                    if (laser.Bounds.CollidesWith(mega.centerScreen))
+                    {
+                        //1 is for the left window, 2 is for the center window, 3 is for the right window, should just do a enum but i dont want to
+                        if(!mega.printCenter)
+                        {
+                            mega.AttackShip(2);//me when magic numbers
+                            _explosion.Explode(mega.Position);
+
+                        }
+                        laser.used = true;
+                    }
+                    if (laser.Bounds.CollidesWith(mega.rightScreen))
+                    {
+                        //1 is for the left window, 2 is for the center window, 3 is for the right window, should just do a enum but i dont want to
+                        
+                        if(!mega.printRight)
+                        {
+                            mega.AttackShip(3);//me when magic numbers
+                            _explosion.Explode(mega.Position);
+
+                        }
+                        laser.used = true;
+                    }
+                    if(mega.Destroyed) boom.Play();
                 }
             }
         }
@@ -389,9 +422,9 @@ public class SpaceGame : Game, IParticleEmitter
                         : missile.Bounds.CollidesWith(enemy.Bounds);
                     if(enemy is MegaZornMothership mother)
                     {
-                        if(mother.leftHit) mother.printLeft = false;
+                        if(mother.leftHit) mother.printLeft = false; 
                         if(mother.rightHit) mother.printRight = false;
-                        if(mother.centerHit) mother.printCenter = false;
+                        if(mother.centerHit) mother.printCenter = false; 
                     }
                     if (laserHit)
                     {
@@ -408,14 +441,11 @@ public class SpaceGame : Game, IParticleEmitter
                         }
 
                         missile.used = true;
-                        
-                        
                         score += enemy.points;
                         break;
                     }
                 }
             }
-        
         foreach(var heart in hearts)
         {
             if(heart.Bounds.CollidesWith(ship.Bounds))

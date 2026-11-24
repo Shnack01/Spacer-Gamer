@@ -19,18 +19,23 @@ namespace SpacerGamer
 {
     public class MegaZornMothership : EnemyBase
     {
-        
         private Target target;
         public AttackingState state = AttackingState.Waiting;
         public Game game;
         private int attackNum = 0;
-        private const int WINDOW_HEALTH = 4;
+        private const int WINDOW_HEALTH = 1;
         private int leftHealt = WINDOW_HEALTH;
         private int centerHealt = WINDOW_HEALTH;
         private int rightHealt = WINDOW_HEALTH;
         private EnemyState enemyState = EnemyState.Spawning;
+        private int leftFrame = 0;
+        private int rightFrame = 0;
+        private int centerFrame = 0;
         private const float ANIMATION_SPEED = 0.1f;
         private double animationTimer;
+        private double leftETimer;
+        private double rightETimer;
+        private double centerETimer;
         private int animationFrame;
         public override int Health { get; set; } = 10;
         private float moveTimer = 0.33f;
@@ -76,9 +81,17 @@ namespace SpacerGamer
         private Texture2D leftWindow;
         private Texture2D centerWindow;
         private Texture2D rightWindow;
+        private Texture2D leftFlesh;
+        private Texture2D centerFlesh;
+        private Texture2D rightFlesh;
+        private Texture2D leftExsplotion;
+        private Texture2D centerExsplotion;
+        private Texture2D rightExsplotion;
+
+        private Color leftColor = Color.White;
             
-        
-                
+        private Color rightColor = Color.White;
+        private Color centerColor = Color.White;
         public MegaZornMothership(float spawnTimer, Vector2 position): base(position, spawnTimer, 24)
         {
            _hitBox = new BoundingRectangle(position, HIT_WIDTH, HIT_HEIGHT);
@@ -91,10 +104,16 @@ namespace SpacerGamer
         }
         public override void LoadContent(ContentManager content)
         {
-            texture = content.Load<Texture2D>("MothershipSprite");
+            texture = content.Load<Texture2D>("NewMotherShip");
             leftWindow = content.Load<Texture2D>("SideGlass");
             centerWindow = content.Load<Texture2D>("CenterGlass");
             rightWindow = content.Load<Texture2D>("SideGlass");
+            leftFlesh = content.Load<Texture2D>("SideFleshAnimated");
+            rightFlesh = content.Load<Texture2D>("SideFleshAnimated");
+            centerFlesh = content.Load<Texture2D>("CenterFlesh");
+            leftExsplotion = content.Load<Texture2D>("Exsplotion");
+            centerExsplotion = content.Load<Texture2D>("Exsplotion");
+            rightExsplotion = content.Load<Texture2D>("Exsplotion");
         }
         public void Hit()
         {
@@ -113,9 +132,30 @@ namespace SpacerGamer
             if(window == 1 && leftHealt > 0)
             {
                 leftHealt--;
+                if(leftHealt == 0)leftColor = Color.Red;
                 return true;
             }
+            else if(window == 2 && centerHealt > 0)
+            {
+                centerHealt--;
+                if(centerHealt == 0)centerColor = Color.Red;
+                return true;
+            }
+            else if(window == 3 && rightHealt > 0)
+            {
+                rightHealt--;
+                if(rightHealt == 0)rightColor = Color.Red;
+                return true;
+            }
+            CheckIfDestroyed();
             return false;
+        }
+        private void CheckIfDestroyed()
+        {
+            if((leftHealt + rightHealt + centerHealt) == 0)
+            {
+                Destroyed = true;
+            }
         }
         public override void Update(GameTime gameTime, int wave)
         {
@@ -331,28 +371,59 @@ namespace SpacerGamer
         public override void Draw(GameTime gameTime, SpriteBatch spriteBatch)
         {
             if (Destroyed) return;
+            
 
             animationTimer += gameTime.ElapsedGameTime.TotalSeconds;
             if (animationTimer > ANIMATION_SPEED)
             {
                 animationFrame++;
-                if (animationFrame > 7) animationFrame = 0;
+                if (animationFrame > 3) animationFrame = 0;
                 animationTimer -= ANIMATION_SPEED;
             }
 
-            var source = new Rectangle(animationFrame * 32, 0, 32, 32);
+            if(!printLeft)leftETimer += gameTime.ElapsedGameTime.TotalSeconds;
+            if (leftETimer > ANIMATION_SPEED)
+            {
+                leftFrame++;
+                leftETimer -= ANIMATION_SPEED;
+            }
+            if(!printRight)rightETimer+= gameTime.ElapsedGameTime.TotalSeconds;
+            if (rightETimer > ANIMATION_SPEED)
+            {
+                rightFrame++;
+                rightETimer -= ANIMATION_SPEED;
+            }
+            if(!printCenter)centerETimer += gameTime.ElapsedGameTime.TotalSeconds;
+            if (centerETimer > ANIMATION_SPEED)
+            {
+                centerFrame++;
+                centerETimer -= ANIMATION_SPEED;
+            }
+            int exW = 37, exH = 35; 
+            var sourceL = new Rectangle(leftFrame   * exW, 0, Math.Min(exW, leftExsplotion.Width   - leftFrame   * exW), exH);
+            var sourceR = new Rectangle(rightFrame  * exW, 0, Math.Min(exW, rightExsplotion.Width  - rightFrame  * exW), exH);
+            var sourceC = new Rectangle(centerFrame * exW, 0, Math.Min(exW, centerExsplotion.Width - centerFrame * exW), exH);
+            var source = new Rectangle(animationFrame * 17, 0, 15, 11);
+            var source2 = new Rectangle(animationFrame * 22, 0, 20, 17);
             Vector2 origin = new Vector2(source.Width / 2f, source.Height / 2f);
             spriteBatch.Draw(texture, position, null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
             
             
-            if(!printLeft)spriteBatch.Draw(leftWindow, position + new Vector2 (145f, 125f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
-            else spriteBatch.Draw(leftWindow, position + new Vector2 (145f, 125f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            if(!printLeft && leftFrame > 4)spriteBatch.Draw(leftFlesh, position + new Vector2(145f, 115f), source, leftColor, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(leftWindow, position + new Vector2 (145f, 120f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+           
+            if(!printRight && rightFrame > 4)spriteBatch.Draw(rightFlesh, position + new Vector2 (420f, 115f), source, rightColor, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(rightWindow, position + new Vector2 (420f, 120f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
             
-            if(!printRight)spriteBatch.Draw(rightWindow, position + new Vector2 (420f, 125f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
-            else spriteBatch.Draw(rightWindow, position + new Vector2 (420f, 125f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
-            
-            if(!printCenter)spriteBatch.Draw(centerWindow, position + new Vector2 (270f, 120f), null, Color.Red, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
-            else spriteBatch.Draw(centerWindow, position + new Vector2 (270f, 120f), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            if(!printCenter && centerFrame > 4)spriteBatch.Draw(centerFlesh, position + new Vector2 (270f, 115f), source2, centerColor, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            else spriteBatch.Draw(centerWindow, position + new Vector2 (270f, 115), null, color, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+
+            if(!printLeft ){
+                if(leftFrame <= 8)spriteBatch.Draw(leftExsplotion, position + new Vector2(90f, 55f), sourceL, Color.White, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            }
+            if(!printRight && rightFrame <= 8) spriteBatch.Draw(rightExsplotion, position + new Vector2(370f, 55f), sourceR, Color.White, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+            if(!printCenter && centerFrame <= 8) spriteBatch.Draw(centerExsplotion, position + new Vector2(230f, 65f), sourceC, Color.White, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
+
 
             if (true)
             DrawCircle(spriteBatch, centerScreen.Center, centerScreen.Radius, Color.Red);

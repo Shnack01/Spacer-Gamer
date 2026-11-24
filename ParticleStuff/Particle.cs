@@ -8,6 +8,10 @@ namespace SpacerGamer.ParticleStuff;
 public struct Particle
 {
     /// <summary>
+    /// Where this particle was spawned (used to color by distance traveled)
+    /// </summary>
+    public Vector2 Origin;
+    /// <summary>
     /// The current position of the particle. Default (0,0).
     /// </summary>
     public Vector2 Position;
