@@ -82,7 +82,6 @@ public class SpaceGame : Game, IParticleEmitter
         new SingleShot(),
         new DeathRay()
     };
-    public ExplosionParticle _explosion;
      
     private int score = 0;
 
@@ -108,8 +107,6 @@ public class SpaceGame : Game, IParticleEmitter
         ship.MissileFired+= MissileFired;
         _engineParticle = new EngineParticle(this, this);
         Components.Add(_engineParticle);
-        _explosion = new ExplosionParticle(this);
-        Components.Add(_explosion);
         foreach (var w in weapons)
             w.unlocked = w is SingleShot || playerData.UnlockedWeapons.Contains(w.GetType().Name);
         ship.weapon = weapons.FirstOrDefault(w => w.GetType().Name == playerData.EquippedWeapon) ?? ship.weapon;
@@ -356,7 +353,6 @@ public class SpaceGame : Game, IParticleEmitter
                     {
                         enemy.Destroyed = true;
                         boom.Play();
-                        _explosion.Explode(enemy.Position);
                         if (enemy is Asteriod a)
                         {
                              a.DropHealth();
@@ -377,7 +373,6 @@ public class SpaceGame : Game, IParticleEmitter
                         if(!mega.printLeft)
                         {
                             mega.AttackShip(1);//me when magic numbers\
-                            _explosion.Explode(mega.Position);
 
                         }
                         laser.used = true;
@@ -389,7 +384,6 @@ public class SpaceGame : Game, IParticleEmitter
                         if(!mega.printCenter)
                         {
                             mega.AttackShip(2);//me when magic numbers
-                            _explosion.Explode(mega.Position);
 
                         }
                         laser.used = true;
@@ -401,7 +395,6 @@ public class SpaceGame : Game, IParticleEmitter
                         if(!mega.printRight)
                         {
                             mega.AttackShip(3);//me when magic numbers
-                            _explosion.Explode(mega.Position);
 
                         }
                         laser.used = true;
