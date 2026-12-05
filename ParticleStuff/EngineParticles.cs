@@ -18,6 +18,7 @@ namespace SpacerGamer.ParticleStuff
         }
 
 
+
         protected override void InitializeConstants()
         {
             textureFilename = "particle";

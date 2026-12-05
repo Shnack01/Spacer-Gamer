@@ -32,7 +32,7 @@ public class SpaceGame : Game, IParticleEmitter
 {
     private MissileLauncher missileLauncher = new MissileLauncher { unlocked = true };
     private bool bossMusicPlaying = false;
-    private Rectangle backgroundBounds = new Rectangle(180, 3, 460, 165);
+    private Rectangle backgroundBounds = new Rectangle(180, 3, 500, 250);
     private PlayerData playerData = new PlayerData();
     EngineParticle _engineParticle;
     public Vector2 Position {get; set;}
@@ -547,13 +547,16 @@ public class SpaceGame : Game, IParticleEmitter
             _spriteBatch.DrawString(_spriteFont, "Play/START", new Vector2(312, 268), Color.White);
             _spriteBatch.DrawString(_spriteFont, "Spacer Gamer", new Vector2(290, 2), Color.SkyBlue);
             _spriteBatch.DrawString(_spriteFont, "Space/A button to Shoot", new Vector2(225, 40), Color.White);
+            _spriteBatch.DrawString(_spriteFont, "F to fire a missile", new Vector2(270, 160), Color.White);
             _spriteBatch.DrawString(_spriteFont, "Q/LB to Dash Left", new Vector2(270, 80), Color.White);
             _spriteBatch.DrawString(_spriteFont, "E/RB to Dash Right", new Vector2(270, 120), Color.White);
+            
             _spriteBatch.DrawString(_spriteFont, "Edit Ship", new Vector2(335, 370), Color.White);
             _spriteBatch.Draw(staticShip, new Vector2(250, 200), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
             _spriteBatch.Draw(buttonTexture, mapButtonBounds, Color.BlueViolet);
             _spriteBatch.DrawString(_spriteFont, "Map", new Vector2(625, 370), Color.White);    
             _spriteBatch.Draw(staticEnemy, new Vector2(630, 50), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
+            _spriteBatch.DrawString(_spriteFont, "Break the glass on the mothership with a missile to damage it", new Vector2(70, 200), Color.White);
         }
         else if (currentState == GameState.Edit || currentState == GameState.Map)
             {
