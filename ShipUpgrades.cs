@@ -11,6 +11,11 @@ namespace SpacerGamer
 {
     public class ShipUpgrade : GameScreen
     {
+        private const int VirtualWidth = 800;
+        private const int VirtualHeight = 480;
+        private SpaceGame _spaceGame;
+        private MenuButton splitButton;
+        private MenuButton deathButton;
         private PlayerData playerData;
         private GamePadState priorGamePadState;
         private Texture2D buttonTexture;
@@ -26,10 +31,12 @@ namespace SpacerGamer
         private SingleShot singleShot;
         private SplitShot splitShot;
         private DeathRay deathRay;
-
-
+        private Texture2D newButtonTexture;
+        private Texture2D badButtonTexture;
+        private Texture2D goodButtonTexture;
         public ShipUpgrade(Game game, ShipBase ship, PlayerData p, HashSet<WeaponBase> w)
         {
+            _spaceGame = game as SpaceGame;
             _ship = ship;
             playerData = p;
             foreach(WeaponBase b in w) 
@@ -38,16 +45,36 @@ namespace SpacerGamer
                 else if(b is SplitShot) splitShot = (SplitShot)b;
                 else if(b is DeathRay) deathRay = (DeathRay)b;
             }
+            Vector2 splitCenter = new Vector2(splitButtonBounds.Center.X, splitButtonBounds.Center.Y);
         }
-        
+        private void GetViewportScale(out float scale, out Vector2 offset)
+        {
+            var vp = ScreenManager.GraphicsDevice.Viewport;
+            float scaleX = (float)vp.Width / VirtualWidth;
+            float scaleY = (float)vp.Height / VirtualHeight;
+            scale = Math.Min(scaleX, scaleY);
+
+            float offsetX = (vp.Width - VirtualWidth * scale) * 0.5f;
+            float offsetY = (vp.Height - VirtualHeight * scale) * 0.5f;
+            offset = new Vector2(offsetX, offsetY);
+        }
+        private Point ScreenToVirtual(Point screenPos)
+        {
+            GetViewportScale(out float scale, out Vector2 offset);
+            int vx = (int)((screenPos.X - offset.X) / scale);
+            int vy = (int)((screenPos.Y - offset.Y) / scale);
+            return new Point(vx, vy);
+        }
         public override void Update(GameTime gameTime, bool otherScreenHasFocus, bool coveredByOtherScreen)
         {
+            EnsureAssetsLoaded();
             priorKeyboardState = keyboardState;
             priorGamePadState = gamePadState;
             keyboardState = Keyboard.GetState();
             gamePadState = GamePad.GetState(0);
             mouseState = Mouse.GetState();
-            if((splitButtonBounds.Contains(mouseState.Position) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
+            Point virtualMouse = ScreenToVirtual(mouseState.Position);
+            if((splitButtonBounds.Contains(virtualMouse) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
             {
                 if(splitShot.unlocked) _ship.weapon = splitShot;
                 else if(playerData.Money >= splitShot.cost)
@@ -58,12 +85,12 @@ namespace SpacerGamer
                 
                 
             }
-            if(((singleButtonBounds.Contains(mouseState.Position) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start))) && singleShot.unlocked)
+            if(((singleButtonBounds.Contains(virtualMouse) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start))) && singleShot.unlocked)
             {
                 _ship.weapon = singleShot;
                 
             }
-            if((rayButtonBounds.Contains(mouseState.Position) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
+            if((rayButtonBounds.Contains(virtualMouse) && mouseState.LeftButton == ButtonState.Pressed) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
             {
                 if(deathRay.unlocked) _ship.weapon = deathRay;
                 else if(playerData.Money >= deathRay.cost)
@@ -90,11 +117,43 @@ namespace SpacerGamer
             playerData.EquippedWeapon = _ship.weapon.GetType().Name;
             SaveManager.Save(playerData);
         }
+        private void EnsureAssetsLoaded()
+        {
+            if (newButtonTexture != null || ScreenManager == null)
+                return;
+
+            var device = ScreenManager.GraphicsDevice;
+            var content = ScreenManager.Game.Content;
+
+            buttonTexture = new Texture2D(device, 1, 1);
+            buttonTexture.SetData(new[] { Color.White });
+
+            newButtonTexture = content.Load<Texture2D>("Button");
+            badButtonTexture = content.Load<Texture2D>("EvilButton");
+            goodButtonTexture = content.Load<Texture2D>("GoodButton");
+
+            Vector2 splitCenter = new Vector2(splitButtonBounds.Center.X, splitButtonBounds.Center.Y);
+            splitButton = new MenuButton("Split Shot", splitCenter, newButtonTexture, 3f);
+            Vector2 deathCenter = new Vector2(rayButtonBounds.Center.X, rayButtonBounds.Center.Y);
+            deathButton = new MenuButton("Death Ray", deathCenter, newButtonTexture, 3f);
+        }
         public override void Draw(GameTime gameTime)
         {
-            buttonTexture = new Texture2D(ScreenManager.GraphicsDevice, 1, 1);
-            buttonTexture.SetData(new[] { Color.White }); 
-            
+            EnsureAssetsLoaded();
+            if (buttonTexture == null)
+            {
+                buttonTexture = new Texture2D(ScreenManager.GraphicsDevice, 1, 1);
+                buttonTexture.SetData(new[] { Color.White });
+                newButtonTexture = ScreenManager.Game.Content.Load<Texture2D>("Button");
+                badButtonTexture = ScreenManager.Game.Content.Load<Texture2D>("EvilButton");
+                goodButtonTexture = ScreenManager.Game.Content.Load<Texture2D>("GoodButton");
+            }
+
+            GetViewportScale(out float scale, out Vector2 offset);
+            Matrix transform =
+                Matrix.CreateScale(scale, scale, 1f) *
+                Matrix.CreateTranslation(offset.X, offset.Y, 0f);
+
             var sb = ScreenManager.SpriteBatch;
 
             sb.Begin(
@@ -109,26 +168,31 @@ namespace SpacerGamer
             
             sb.Draw(buttonTexture, singleButtonBounds, Color.BlueViolet);
             sb.DrawString(ScreenManager.MenuFont, $"Current Weapon: {_ship.weapon.name}", new Vector2(200, 70), Color.White);
-            if(splitShot.unlocked)
+            if (splitButton != null)
             {
-                sb.Draw(buttonTexture, splitButtonBounds, Color.BlueViolet);
-                sb.DrawString(ScreenManager.MenuFont, $"Split Shot", new Vector2(330, 170), Color.White); 
+                if (splitShot.unlocked)
+                {
+                    splitButton.Label = "Split Shot";
+                    splitButton.Draw(sb, ScreenManager.MenuFont, newButtonTexture, Color.BlueViolet);
+                }
+                else
+                {
+                    splitButton.Label = $"Split Shot - ${splitShot.cost}";
+                    splitButton.Draw(sb, ScreenManager.MenuFont, badButtonTexture, Color.DarkGray);
+                }
             }
-            else
-            { 
-                sb.Draw(buttonTexture, splitButtonBounds, Color.DarkGray);
-                sb.DrawString(ScreenManager.MenuFont, $"Split Shot     - ${splitShot.cost}", new Vector2(330, 170), Color.White);
-            }
-            
-            if(deathRay.unlocked)
+            if (deathButton != null)
             {
-                sb.Draw(buttonTexture, rayButtonBounds, Color.BlueViolet);
-                sb.DrawString(ScreenManager.MenuFont, $"Death Ray", new Vector2(320, 270), Color.White);
-            }
-            else
-            {
-                sb.Draw(buttonTexture, rayButtonBounds, Color.DarkGray);
-                sb.DrawString(ScreenManager.MenuFont, $"Death Ray    - ${deathRay.cost}", new Vector2(320, 270), Color.White);
+                if(deathRay.unlocked)
+                {
+                    deathButton.Label = "Death Ray";
+                    deathButton.Draw(sb, ScreenManager.MenuFont, newButtonTexture, Color.BlueViolet);
+                }
+                else
+                {
+                    sb.Draw(buttonTexture, rayButtonBounds, Color.DarkGray);
+                    sb.DrawString(ScreenManager.MenuFont, $"Death Ray    - ${deathRay.cost}", new Vector2(320, 270), Color.White);
+                }
             }
             sb.DrawString(ScreenManager.MenuFont, $"Single Shot", new Vector2(320, 370), Color.White);
 

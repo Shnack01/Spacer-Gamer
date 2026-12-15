@@ -181,3 +181,6 @@ C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\SideFleshAnimated.xnb
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\SpacerGamer.runtimeconfig.dev.json
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\CenterFlesh.xnb
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Exsplotion.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Button.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\EvilButton.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\GoodButton.xnb

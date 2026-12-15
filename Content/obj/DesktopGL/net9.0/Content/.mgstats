@@ -3,12 +3,15 @@ Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Siz
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/BeepBox-Song.mp3","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/BeepBox-Song.xnb","SongProcessor","SongContent",2058240,130,0.7650937
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Bleh.wav","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Bleh.xnb","SongProcessor","SongContent",9830444,122,0.6446285
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Boom7.wav","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Boom7.xnb","SoundEffectProcessor","SoundEffectContent",52568,52629,0.1247672
+"C:/Users/Isaac/repos/Spacer-Gamer/Content/Button.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Button.xnb","TextureProcessor","Texture2DContent",400,10021,0.2161961
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/CenterFlesh.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/CenterFlesh.xnb","TextureProcessor","Texture2DContent",625,5933,0.1288786
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/CenterGlass.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/CenterGlass.xnb","TextureProcessor","Texture2DContent",243,1445,0.0080567
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/EnemyShip.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/EnemyShip.xnb","TextureProcessor","Texture2DContent",474,4181,0.0030952
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/EnemyShipAnimated.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/EnemyShipAnimated.xnb","TextureProcessor","Texture2DContent",1512,32853,0.00481
+"C:/Users/Isaac/repos/Spacer-Gamer/Content/EvilButton.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/EvilButton.xnb","TextureProcessor","Texture2DContent",394,10021,0.143407
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Exsplotion.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Exsplotion.xnb","TextureProcessor","Texture2DContent",4670,46425,0.1245891
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/FirstTileSet.tmx","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/FirstTileSet.xnb","TilemapProcessor","TilemapContentItem",2198,5614,0.1038676
+"C:/Users/Isaac/repos/Spacer-Gamer/Content/GoodButton.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/GoodButton.xnb","TextureProcessor","Texture2DContent",402,10021,0.00541
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Hammer.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Hammer.xnb","TextureProcessor","Texture2DContent",474,4181,0.0018967
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Hit1.wav","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Hit1.xnb","SoundEffectProcessor","SoundEffectContent",14994,15055,0.1145493
 "C:/Users/Isaac/repos/Spacer-Gamer/Content/Laser.png","C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/Laser.xnb","TextureProcessor","Texture2DContent",180,4181,0.001956
