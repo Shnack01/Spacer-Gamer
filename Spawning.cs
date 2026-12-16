@@ -34,10 +34,11 @@ namespace SpacerGamer
         {
             
             enemies.Clear();
+            /*
             MegaZornMothership m = new MegaZornMothership(0, new Vector2(screenWidth / 2, -50));
                 m.game = game;
-                enemies.Add(m);
-            /*
+                enemies.Add(m);*/
+            
             if(wave < 4 && wave != 5)
             {
                 
@@ -62,7 +63,7 @@ namespace SpacerGamer
                     
                 }
             }
-            else if (wave == 5)
+            else if (wave % 10 == 0)
             {
                 MegaZornMothership m = new MegaZornMothership(0, new Vector2(screenWidth / 2, -50));
                 m.game = game;
@@ -99,7 +100,7 @@ namespace SpacerGamer
                     }
                     
                 }
-            }*/
+            }
             /*
             EnemySprite e = new EnemySprite(0, new Vector2(200, 200));
             enemies.Add(e);

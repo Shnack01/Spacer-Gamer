@@ -425,11 +425,11 @@ namespace SpacerGamer
             if(!printCenter && centerFrame <= 8) spriteBatch.Draw(centerExsplotion, position + new Vector2(230f, 65f), sourceC, Color.White, 0, texture.Bounds.Center.ToVector2(), 5f, SpriteEffects.None, 0);
 
 
-            if (true)
+            if (false)
             DrawCircle(spriteBatch, centerScreen.Center, centerScreen.Radius, Color.Red);
-            if (true)
+            if (false)
             DrawCircle(spriteBatch, rightScreen.Center, rightScreen.Radius, Color.Red);
-            if (true)
+            if (false)
             DrawCircle(spriteBatch, leftScreen.Center, leftScreen.Radius, Color.Red);
         }
         private void DrawCircle(SpriteBatch spriteBatch, Vector2 center, float radius, Color color, int segments = 48)

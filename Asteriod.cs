@@ -13,7 +13,7 @@ namespace SpacerGamer
 
         public override int Health { get; set; } = 1;
         public override int points { get; set; } = 0;
-        private int dropRate = 20;
+        private int dropRate = 33;
         public Game game;
 
         public Asteriod(float spawnTimer, Vector2 position) : base(position, spawnTimer, 24)

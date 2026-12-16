@@ -186,3 +186,8 @@ C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\EvilButton.xnb
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\GoodButton.xnb
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\SmallButton.xnb
 C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\TextCard.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\BigTextCard.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Blowup.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\Pickup5.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\MedTextCard.xnb
+C:\Users\Isaac\repos\Spacer-Gamer\bin\Debug\net9.0\Content\HugeTextBox.xnb

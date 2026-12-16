@@ -63,7 +63,7 @@ namespace SpacerGamer{
             Vector2 origin = new Vector2(texture.Width / 2f, texture.Height / 2f);
             spriteBatch.Draw(texture, position, null, Color.White, 0f, origin, 0.75f, SpriteEffects.None, 0f);
 
-             if (DebugDrawBounds) DrawBounds(spriteBatch);
+            //if (DebugDrawBounds) DrawBounds(spriteBatch);
         }
 
         private void DrawBounds(SpriteBatch spriteBatch)

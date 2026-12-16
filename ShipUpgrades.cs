@@ -23,9 +23,9 @@ namespace SpacerGamer
         private PlayerData playerData;
         private GamePadState priorGamePadState;
         private Texture2D buttonTexture;
-        private Rectangle splitButtonBounds = new Rectangle(300, 150, 200, 75);
-        private Rectangle rayButtonBounds = new Rectangle(300, 250, 200, 75);
-        private Rectangle singleButtonBounds = new Rectangle(300, 350, 200, 75);
+        private Rectangle splitButtonBounds = new Rectangle(300, 150, 200, 70);
+        private Rectangle rayButtonBounds = new Rectangle(300, 250, 200, 70);
+        private Rectangle singleButtonBounds = new Rectangle(300, 350, 200, 70);
         private Rectangle exitButtonBounds = new Rectangle(50, 50, 90, 70);
         private Rectangle backgroundButtonBounds = new Rectangle((VirtualWidth - 80) / 2, 50, 80, 75);
         private MouseState mouseState = new MouseState();
@@ -162,7 +162,7 @@ namespace SpacerGamer
             Vector2 exitCenter = new Vector2(exitButtonBounds.Center.X, exitButtonBounds.Center.Y);
             exitButton = new MenuButton("Exit", exitCenter, exitButtonTexture, 3f);
             Vector2 backCenter = new Vector2(backgroundButtonBounds.Center.X, backgroundButtonBounds.Center.Y);
-            backgroundButton = new MenuButton("Exit", backCenter, backButtonTexture, 3f);
+            backgroundButton = new MenuButton("", backCenter, backButtonTexture, 3f);
             
         }
         public void ResetWeapons()

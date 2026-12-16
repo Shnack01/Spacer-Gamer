@@ -29,12 +29,32 @@
 /processorParam:Version=3.8.5.1
 /build:BeepBox-Song.mp3
 
+#begin BigTextCard.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:BigTextCard.png
+
 #begin Bleh.wav
 /importer:WavImporter
 /processor:SongProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:Bleh.wav
+
+#begin Blowup.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Blowup.wav
 
 #begin Boom7.wav
 /importer:WavImporter
@@ -174,6 +194,19 @@
 /processorParam:Version=3.8.5.1
 /build:Hit1.wav
 
+#begin HugeTextBox.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:HugeTextBox.png
+
 #begin Laser.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -193,6 +226,19 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:Laserfired.wav
+
+#begin MedTextCard.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:MedTextCard.png
 
 #begin Missile.png
 /importer:TextureImporter
@@ -232,6 +278,13 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:particle.png
+
+#begin Pickup5.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.1
+/build:Pickup5.wav
 
 #begin ShootingEnemyAnimated.png
 /importer:TextureImporter
