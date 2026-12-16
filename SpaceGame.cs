@@ -250,10 +250,18 @@ public class SpaceGame : Game, IParticleEmitter
         playerData.Money += (score / 10) + spawn.wave * 5;
         SaveManager.Save(playerData);
     }
-    
+    private void DrawScrollingBackground()
+    {
+        _spriteBatch.Begin(transformMatrix: Matrix.CreateTranslation(0, bgScroll, 0),
+                        samplerState: SamplerState.PointClamp);
+        _spriteBatch.Draw(_background, Vector2.Zero, Color.White);
+        _spriteBatch.Draw(_background, new Vector2(0, -_background.Height), Color.White);
+        _spriteBatch.End();
+    }
     protected override void Update(GameTime gameTime)
     {
-        
+        bgScroll += BgSpeed * (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if (bgScroll >= _background.Height) bgScroll = 0f;
         if(currentState == GameState.MainMenu)
         {
             
@@ -577,146 +585,108 @@ public class SpaceGame : Game, IParticleEmitter
 
     private void DrawButton(Rectangle bounds, string label)
     {
-        _spriteBatch.Draw(newButtonTexture, bounds, Color.White);   // stretched to exactly fill the bounds
+        _spriteBatch.Draw(newButtonTexture, bounds, Color.White);   
         Vector2 size = _spriteFont.MeasureString(label);
         Vector2 pos = bounds.Center.ToVector2() - size / 2f;
         _spriteBatch.DrawString(_spriteFont, label, new Vector2((int)pos.X, (int)pos.Y), Color.White);
     }
-    //Make a class that takes a string and a Y position, and returns the vector2 where the text should be drawn to be perfectly in the middle of the screen, x wise.
-    private Vector2 CenterText(string text, float y) {return new Vector2();}
-    protected override void Draw(GameTime gameTime)
+    private Vector2 CenterText(string text, float y) {return new Vector2();}protected override void Draw(GameTime gameTime)
+{
+    GraphicsDevice.Clear(new Color(28, 28, 28));
+
+    DrawScrollingBackground();     
+
+    _spriteBatch.Begin(
+        sortMode: SpriteSortMode.Deferred,
+        blendState: BlendState.AlphaBlend,
+        samplerState: SamplerState.PointClamp);
+
+    if (currentState == GameState.MainMenu)
     {
-        Color space = new Color(28, 28, 28);
-        GraphicsDevice.Clear(space);
-        
-        _spriteBatch.Begin(
-            sortMode: SpriteSortMode.Deferred,
-            blendState: BlendState.AlphaBlend,
-            samplerState: SamplerState.PointClamp);
+        string money = $"${playerData.Money}";
 
+        DrawButton(playButtonBounds, "Play/START");
+        DrawButton(upgradeButtonBounds, "Edit Ship");
+        DrawButton(settingsButtonBounds, "Settings");
 
-        if(currentState == GameState.MainMenu)
+        _spriteBatch.DrawString(_spriteFont, money, new Vector2(screenWidth - _spriteFont.MeasureString(money).X - 20, 20), Color.White);
+        _spriteBatch.DrawString(_spriteFont, "Spacer Gamer", new Vector2(290, 2), Color.SkyBlue);
+        _spriteBatch.Draw(staticShip, new Vector2(250, 200), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
+        _spriteBatch.Draw(staticEnemy, new Vector2(630, 50), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
+    }
+    else if (currentState == GameState.Edit || currentState == GameState.Map)
+    {
+    }
+    else if (currentState == GameState.GameOver)
+    {
+        string money = $"${playerData.Money}";
+
+        _spriteBatch.DrawString(_spriteFont, money, new Vector2(screenWidth - _spriteFont.MeasureString(money).X - 20, 20), Color.White);
+        _spriteBatch.Draw(buttonTexture, playAgainButtonBounds, Color.BlueViolet);
+        _spriteBatch.Draw(buttonTexture, mainMenuButtonBounds, Color.BlueViolet);
+        string lableMain = "Main Menu";
+        Vector2 textMainSize = _spriteFont.MeasureString(lableMain);
+        Vector2 textMainPos = new Vector2(
+            mainMenuButtonBounds.Center.X - textMainSize.X / 2,
+            mainMenuButtonBounds.Center.Y - textMainSize.Y / 2);
+        string label = "Play Again";
+        Vector2 textPlayAgainSize = _spriteFont.MeasureString(label);
+        Vector2 textPlayAgainPos = new Vector2(
+            playAgainButtonBounds.Center.X - textPlayAgainSize.X / 2,
+            playAgainButtonBounds.Center.Y - textPlayAgainSize.Y / 2);
+        string labelWRS = $"Wave Reached: {spawn.wave}     Score: {score}";
+        Vector2 textWRSSize = _spriteFont.MeasureString(labelWRS);
+        Vector2 textWRSPos = new Vector2(
+            (GraphicsDevice.Viewport.Width - textWRSSize.X) / 2,
+            130);
+        string lableOver = "Game Over";
+        Vector2 textOverize = _spriteFont.MeasureString(lableOver);
+        Vector2 textOverPos = new Vector2(
+            (GraphicsDevice.Viewport.Width - textOverize.X) / 2,
+            80);
+        _spriteBatch.DrawString(_spriteFont, lableMain, textMainPos, Color.White);
+        _spriteBatch.DrawString(_spriteFont, lableOver, textOverPos, Color.Blue);
+        _spriteBatch.DrawString(_spriteFont, labelWRS, textWRSPos, Color.Blue);
+        _spriteBatch.DrawString(_spriteFont, label, textPlayAgainPos, Color.White);
+    }
+    else
+    {
+        foreach (IEnemy enemy in enemys)
         {
-            _spriteBatch.End();
-            Matrix transform = Matrix.CreateTranslation(0, 0, 0);
-            _spriteBatch.Begin(transformMatrix: transform, samplerState: SamplerState.PointClamp);
-            _spriteBatch.Draw(_background, Vector2.Zero, Color.White);
-            _spriteBatch.Draw(_background, new Vector2(0, _background.Height), Color.White);
-            _spriteBatch.End();
-            _spriteBatch.Begin(
-                sortMode: SpriteSortMode.Deferred,
-                blendState: BlendState.AlphaBlend,
-                samplerState: SamplerState.PointClamp);
-            string money = $"${playerData.Money}";
-
-            DrawButton(playButtonBounds, "Play/START");
-            DrawButton(upgradeButtonBounds, "Edit Ship");
-            DrawButton(settingsButtonBounds, "Settings");
-
-            _spriteBatch.DrawString(_spriteFont, money, new Vector2(screenWidth - _spriteFont.MeasureString(money).X - 20, 20), Color.White);
-            _spriteBatch.DrawString(_spriteFont, "Spacer Gamer", new Vector2(290, 2), Color.SkyBlue);
-            _spriteBatch.Draw(staticShip, new Vector2(250, 200), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
-            _spriteBatch.Draw(staticEnemy, new Vector2(630, 50), null, Color.White, MathHelper.ToRadians(60), new Vector2(), 7f, SpriteEffects.None, 0f);
+            if (enemy is Asteriod a) a.Draw3D();
+            enemy.Draw(gameTime, _spriteBatch);
         }
-        else if (currentState == GameState.Edit || currentState == GameState.Map)
-            {
-                _spriteBatch.Draw(_background, Vector2.Zero, Color.White);
-                _spriteBatch.Draw(_background, new Vector2(0, _background.Height), Color.White);
+        foreach (var laser in lasers)
+            laser.Draw(gameTime, _spriteBatch);
+        foreach (var laser in enemyLasers)
+            laser.Draw(gameTime, _spriteBatch);
+        foreach (var missile in missiles)
+            missile.Draw(gameTime, _spriteBatch);
+        foreach (var heart in hearts)
+            heart.Draw(gameTime, _spriteBatch);
 
-            }
-        else if (currentState == GameState.GameOver)
+        if (waveCompleted)
+            _spriteBatch.DrawString(_spriteFont, $"Wave {spawn.wave}", new Vector2(325, 200), Color.Blue);
+
+        _spriteBatch.DrawString(_spriteFont, $"Ship Health: {ship.Health}", new Vector2(2, 2), Color.Blue);
+        _spriteBatch.DrawString(_spriteFont, $"Wave: {spawn.wave}", new Vector2(650, 2), Color.Blue);
+        _spriteBatch.DrawString(_spriteFont, $"Score: {score}", new Vector2(325, 2), Color.Blue);
+
+        if (ship.weapon is DeathRay)
         {
-            string money = $"${playerData.Money}";
-
-            _spriteBatch.DrawString(_spriteFont, money, new Vector2(screenWidth - _spriteFont.MeasureString(money).X - 20, 20), Color.White);
-            _spriteBatch.Draw(buttonTexture, playAgainButtonBounds, Color.BlueViolet);
-            _spriteBatch.Draw(buttonTexture, mainMenuButtonBounds, Color.BlueViolet);
-            string lableMain = "Main Menu";
-            Vector2 textMainSize = _spriteFont.MeasureString(lableMain);
-            Vector2 textMainPos = new Vector2(
-                mainMenuButtonBounds.Center.X - textMainSize.X / 2,
-                mainMenuButtonBounds.Center.Y - textMainSize.Y / 2);
-            string label = "Play Again";
-            Vector2 textPlayAgainSize = _spriteFont.MeasureString(label);
-            Vector2 textPlayAgainPos = new Vector2(
-                playAgainButtonBounds.Center.X - textPlayAgainSize.X / 2,
-                playAgainButtonBounds.Center.Y - textPlayAgainSize.Y / 2);
-            string labelWRS = $"Wave Reached: {spawn.wave}     Score: {score}";
-            Vector2 textWRSSize = _spriteFont.MeasureString(labelWRS);
-            Vector2 textWRSPos = new Vector2(
-                (GraphicsDevice.Viewport.Width - textWRSSize.X) / 2,
-                130);
-            string lableOver = "Game Over";
-            Vector2 textOverize = _spriteFont.MeasureString(lableOver);
-            Vector2 textOverPos = new Vector2(
-                (GraphicsDevice.Viewport.Width - textOverize.X) / 2,
-                80);
-            _spriteBatch.DrawString(_spriteFont, lableMain, textMainPos, Color.White);
-            _spriteBatch.DrawString(_spriteFont, lableOver, textOverPos, Color.Blue);
-            _spriteBatch.DrawString(_spriteFont, labelWRS, textWRSPos, Color.Blue);
-            _spriteBatch.DrawString(_spriteFont, label, textPlayAgainPos, Color.White);
+            string s = $"Heat: {ship.heatLevel:0}%";
+            _spriteBatch.DrawString(_spriteFont, s, new Vector2(screenWidth - _spriteFont.MeasureString(s).X - 20, screenHeight - 30), Color.MediumVioletRed);
         }
-        else 
-        {
-            _spriteBatch.End();
 
-            Matrix transform = Matrix.CreateTranslation(0, bgScroll, 0);
-            _spriteBatch.Begin(transformMatrix: transform, samplerState: SamplerState.PointClamp);
-            _spriteBatch.Draw(_background, Vector2.Zero, Color.White);
-            _spriteBatch.Draw(_background, new Vector2(0, -_background.Height), Color.White);
-            _spriteBatch.End();
+        bool visible = blinkTimer <= 0 || (int)(blinkTimer / BlinkInterval) % 2 == 0;
+        if (visible) ship.Draw(gameTime, _spriteBatch);
+        foreach (var target in targets)
+            target.Draw(gameTime, _spriteBatch);
+    }
 
-            _spriteBatch.Begin(
-                sortMode: SpriteSortMode.Deferred,
-                blendState: BlendState.AlphaBlend,
-                samplerState: SamplerState.PointClamp);
-            foreach(IEnemy enemy in enemys)
-            {
-                if (enemy is Asteriod a) a.Draw3D();
-                enemy.Draw(gameTime, _spriteBatch);
-            }
-            foreach (var laser in lasers)
-            {
-                laser.Draw(gameTime, _spriteBatch);
-            }
-            foreach(var laser in enemyLasers)
-            {
-                laser.Draw(gameTime, _spriteBatch); 
-            }
-            foreach(var missile in missiles)
-            {
-                missile.Draw(gameTime, _spriteBatch); 
-            }
-            foreach(var heart in hearts)
-            {
-                heart.Draw(gameTime, _spriteBatch);
-            }
-            
-            if(waveCompleted)
-            {
-                _spriteBatch.DrawString(_spriteFont, $"Wave {spawn.wave}", new Vector2(325,200), Color.Blue);
-            }
-            _spriteBatch.DrawString(_spriteFont, $"Ship Health: {ship.Health}", new Vector2(2,2), Color.Blue);
-            _spriteBatch.DrawString(_spriteFont, $"Wave: {spawn.wave}", new Vector2(650,2), Color.Blue);
-            _spriteBatch.DrawString(_spriteFont, $"Score: {score}", new Vector2(325,2), Color.Blue);
-            if(ship.weapon is DeathRay){
-                string s = $"Heat: {ship.heatLevel:0}%";
-                _spriteBatch.DrawString(_spriteFont, s, new Vector2(screenWidth - _spriteFont.MeasureString(s).X - 20, screenHeight - 30), Color.MediumVioletRed);
-            }
-            bool visible = blinkTimer <= 0 || (int)(blinkTimer / BlinkInterval) % 2 == 0;
-            if (visible) ship.Draw(gameTime, _spriteBatch);
-            foreach(var target in targets)
-            {
-                target.Draw(gameTime, _spriteBatch);
-            }
-            /*
-            _spriteBatch.Draw(buttonTexture,
-            new Rectangle((int)ship.Bounds.X, (int)ship.Bounds.Y, (int)ship.Bounds.Width, (int)ship.Bounds.Height),
-            Color.Red * 0.4f);*/
-        }
-        _spriteBatch.End(); 
+    _spriteBatch.End();
 
-        base.Draw(gameTime);
+    base.Draw(gameTime);
     }
 }
 }

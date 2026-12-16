@@ -27,12 +27,16 @@
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/ShootingEnemyAnimated.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/SideFleshAnimated.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/SideGlass.png</File>
+    <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/SmallButton.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/SpaceBackground-export.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/SpaceShip.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/Target.png</File>
+    <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/TextCard.png</File>
     <File>C:/Users/Isaac/repos/Spacer-Gamer/Content/TileSet v1.0.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
