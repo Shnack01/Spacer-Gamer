@@ -310,6 +310,10 @@ public class SpaceGame : Game, IParticleEmitter
         mouseState = Mouse.GetState();
         bool leftClicked = mouseState.LeftButton == ButtonState.Pressed &&
                         priorMouseState.LeftButton == ButtonState.Released;
+        Point virtualMouse = ScreenToVirtual(mouseState.Position);
+        menuButton.UpdateHover(virtualMouse);
+        exitButton.UpdateHover(virtualMouse);
+        newGameButton.UpdateHover(virtualMouse);
 
         if (currentState != GameState.GameOver)
         {
@@ -322,7 +326,7 @@ public class SpaceGame : Game, IParticleEmitter
         _engineParticle.Visible = false;
         priorGamePadState = gamePadState;
         gamePadState = GamePad.GetState(0);
-        Point virtualMouse = ScreenToVirtual(mouseState.Position);
+        
 
         bool startJustPressed = gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start);
         bool backJustPressed = gamePadState.IsButtonDown(Buttons.Back) && priorGamePadState.IsButtonUp(Buttons.Back);
@@ -348,12 +352,11 @@ public class SpaceGame : Game, IParticleEmitter
 
     if (currentState == GameState.GameOver)
     {
+        MediaPlayer.Stop();
         _engineParticle.Enabled = false;
         _engineParticle.Visible = false;
         priorGamePadState = gamePadState;
         gamePadState = GamePad.GetState(0);
-        Point virtualMouse = ScreenToVirtual(mouseState.Position);
-
         if ((playAgainButtonBounds.Contains(virtualMouse) && leftClicked) ||
             (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
         {
@@ -377,7 +380,6 @@ public class SpaceGame : Game, IParticleEmitter
     {
         priorGamePadState = gamePadState;
         gamePadState = GamePad.GetState(0);
-        Point virtualMouse = ScreenToVirtual(mouseState.Position);
 
         if ((keyboardState.IsKeyUp(Keys.Escape) && priorKeyboardState.IsKeyDown(Keys.Escape)) ||
             (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)) ||
@@ -676,9 +678,19 @@ public class SpaceGame : Game, IParticleEmitter
 
     }
 
-    private void DrawButton(Rectangle bounds, string label)
+    private void DrawButton(Rectangle bounds, string label, bool forceSelected = false)
     {
-        _spriteBatch.Draw(newButtonTexture, bounds, Color.White);   
+        bool selected = forceSelected || bounds.Contains(ScreenToVirtual(Mouse.GetState().Position));
+
+        if (selected)
+        {
+            Rectangle glow = bounds;
+            glow.Inflate(8, 8);                                   // 8 px bigger on each side
+            _spriteBatch.Draw(newButtonTexture, glow, Color.Cyan * 0.35f);
+        }
+
+        _spriteBatch.Draw(newButtonTexture, bounds, selected ? Color.White : new Color(200, 200, 200));
+
         Vector2 size = _spriteFont.MeasureString(label);
         Vector2 pos = bounds.Center.ToVector2() - size / 2f;
         _spriteBatch.DrawString(_spriteFont, label, new Vector2((int)pos.X, (int)pos.Y), Color.White);
@@ -731,13 +743,13 @@ public class SpaceGame : Game, IParticleEmitter
         
 
         menuButton.Label = "Main Menu";
-        menuButton.Draw(_spriteBatch, _spriteFont, menuButtontexture, Color.White);
+        menuButton.Draw(_spriteBatch, _spriteFont, menuButtontexture);
         
         newGameButton.Label = "Play Again";
-        newGameButton.Draw(_spriteBatch, _spriteFont, newGameTexture, Color.White);
+        newGameButton.Draw(_spriteBatch, _spriteFont, newGameTexture);
 
         bigButton.Label = $"\nWave Reached: {spawn.wave}   Score: {score}";
-        bigButton.Draw(_spriteBatch, _spriteFont, bigCardTexture, Color.White);
+        bigButton.Draw(_spriteBatch, _spriteFont, bigCardTexture);
         string title = "Game Over";
         Vector2 center = bigButton.Bounds.Center.ToVector2();
         float titleScale = 1.5f; 

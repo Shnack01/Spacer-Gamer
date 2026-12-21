@@ -29,16 +29,32 @@ namespace SpacerGamer
                    prevMouseState.LeftButton == ButtonState.Released;
         }
 
-        // Fallback if you only check current button state (matches your current Update style)
+        
         public bool IsDown(Point virtualMousePos, MouseState mouseState)
         {
             return Bounds.Contains(virtualMousePos) &&
                    mouseState.LeftButton == ButtonState.Pressed;
         }
 
+        public bool Selected { get; set; }
+
+        public void UpdateHover(Point virtualMousePos)
+        {
+            Selected = Bounds.Contains(virtualMousePos);
+        }
+
         public void Draw(SpriteBatch spriteBatch, SpriteFont font, Texture2D buttonTexture, Color? tint = null)
         {
-            spriteBatch.Draw(buttonTexture, Bounds, tint ?? Color.White);
+            if (Selected)
+            {
+                Rectangle glow = Bounds;
+                glow.Inflate(8, 8);                                       // 8 px bigger on each side
+                spriteBatch.Draw(buttonTexture, glow, Color.Cyan * 0.35f);
+            }
+
+            Color color = tint ?? (Selected ? Color.White : new Color(200, 200, 200));
+            spriteBatch.Draw(buttonTexture, Bounds, color);
+
             Vector2 size = font.MeasureString(Label);
             Vector2 pos = Bounds.Center.ToVector2() - size / 2f;
             spriteBatch.DrawString(font, Label, new Vector2((int)pos.X, (int)pos.Y), Color.White);

@@ -80,6 +80,10 @@ namespace SpacerGamer
             gamePadState = GamePad.GetState(0);
             mouseState = Mouse.GetState();
             Point virtualMouse = ScreenToVirtual(mouseState.Position);
+            splitButton.UpdateHover(virtualMouse);
+            deathButton.UpdateHover(virtualMouse);
+            exitButton.UpdateHover(virtualMouse);
+            singleButton.UpdateHover(virtualMouse);
             if(keyboardState.IsKeyUp(Keys.P) && priorKeyboardState.IsKeyDown(Keys.P))
             {
                 AddMoney();
