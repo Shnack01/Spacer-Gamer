@@ -20,8 +20,7 @@
         "runtime": {
           "lib/netstandard2.1/Autofac.dll": {
             "assemblyVersion": "5.2.0.0",
-            "fileVersion": "5.2.0.0",
-            "localPath": "Autofac.dll"
+            "fileVersion": "5.2.0.0"
           }
         }
       },
@@ -29,8 +28,7 @@
         "runtime": {
           "lib/net8.0/MonoGame.Extended.dll": {
             "assemblyVersion": "6.1.1.0",
-            "fileVersion": "6.1.1.0",
-            "localPath": "MonoGame.Extended.dll"
+            "fileVersion": "6.1.1.0"
           }
         }
       },
@@ -42,8 +40,7 @@
         "runtime": {
           "lib/net8.0/MonoGame.Extended.Content.Pipeline.dll": {
             "assemblyVersion": "6.1.1.0",
-            "fileVersion": "6.1.1.0",
-            "localPath": "MonoGame.Extended.Content.Pipeline.dll"
+            "fileVersion": "6.1.1.0"
           }
         }
       },
@@ -56,8 +53,7 @@
         "runtime": {
           "lib/net8.0/MonoGame.Framework.dll": {
             "assemblyVersion": "3.8.6.1",
-            "fileVersion": "3.8.6.1",
-            "localPath": "MonoGame.Framework.dll"
+            "fileVersion": "3.8.6.1"
           }
         }
       },
@@ -66,74 +62,62 @@
           "runtimes/android-arm/native/libopenal.so": {
             "rid": "android-arm",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/android-arm/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/android-arm64/native/libopenal.so": {
             "rid": "android-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/android-arm64/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/android-x64/native/libopenal.so": {
             "rid": "android-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/android-x64/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/android-x86/native/libopenal.so": {
             "rid": "android-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/android-x86/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/ios-arm64/native/libopenal.a": {
             "rid": "ios-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/ios-arm64/native/libopenal.a"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/iossimulator-arm64/native/libopenal.a": {
             "rid": "iossimulator-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/iossimulator-arm64/native/libopenal.a"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/iossimulator-x64/native/libopenal.a": {
             "rid": "iossimulator-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/iossimulator-x64/native/libopenal.a"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/linux-arm64/native/libopenal.so": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/linux-arm64/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/linux-x64/native/libopenal.so": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/linux-x64/native/libopenal.so"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/osx/native/libopenal.dylib": {
             "rid": "osx",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/osx/native/libopenal.dylib"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/win-arm64/native/openal.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "1.24.3.0",
-            "localPath": "runtimes/win-arm64/native/openal.dll"
+            "fileVersion": "1.24.3.0"
           },
           "runtimes/win-x64/native/openal.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "1.24.3.0",
-            "localPath": "runtimes/win-x64/native/openal.dll"
+            "fileVersion": "1.24.3.0"
           }
         }
       },
@@ -142,32 +126,27 @@
           "runtimes/linux-arm64/native/libSDL2-2.0.so.0": {
             "rid": "linux-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/linux-arm64/native/libSDL2-2.0.so.0"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/linux-x64/native/libSDL2-2.0.so.0": {
             "rid": "linux-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/linux-x64/native/libSDL2-2.0.so.0"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/osx/native/libSDL2-2.0.0.dylib": {
             "rid": "osx",
             "assetType": "native",
-            "fileVersion": "0.0.0.0",
-            "localPath": "runtimes/osx/native/libSDL2-2.0.0.dylib"
+            "fileVersion": "0.0.0.0"
           },
           "runtimes/win-arm64/native/SDL2.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "2.32.10.0",
-            "localPath": "runtimes/win-arm64/native/SDL2.dll"
+            "fileVersion": "2.32.10.0"
           },
           "runtimes/win-x64/native/SDL2.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "2.32.10.0",
-            "localPath": "runtimes/win-x64/native/SDL2.dll"
+            "fileVersion": "2.32.10.0"
           }
         }
       },
@@ -175,8 +154,7 @@
         "runtime": {
           "lib/netstandard2.0/NVorbis.dll": {
             "assemblyVersion": "0.10.4.0",
-            "fileVersion": "0.10.4.0",
-            "localPath": "NVorbis.dll"
+            "fileVersion": "0.10.4.0"
           }
         }
       }

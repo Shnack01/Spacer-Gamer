@@ -8,7 +8,22 @@ namespace SpacerGamer
     {
         public Rectangle Bounds { get; private set; }
         public string Label { get; set; }
+        public static bool ShowBounds = true; 
+        private static Texture2D _pixel;
+        public SpriteEffects Effects { get; set; } = SpriteEffects.None;
+        private static void DrawOutline(SpriteBatch spriteBatch, Rectangle r, Color color, int thickness = 2)
+        {
+            if (_pixel == null)
+            {
+                _pixel = new Texture2D(spriteBatch.GraphicsDevice, 1, 1);
+                _pixel.SetData(new[] { Color.White });
+            }
 
+            spriteBatch.Draw(_pixel, new Rectangle(r.Left, r.Top, r.Width, thickness), color);                  // top
+            spriteBatch.Draw(_pixel, new Rectangle(r.Left, r.Bottom - thickness, r.Width, thickness), color);   // bottom
+            spriteBatch.Draw(_pixel, new Rectangle(r.Left, r.Top, thickness, r.Height), color);                 // left
+            spriteBatch.Draw(_pixel, new Rectangle(r.Right - thickness, r.Top, thickness, r.Height), color);    // right
+        }
         public MenuButton(string label, Vector2 center, Texture2D texture, float scale)
         {
             Label = label;
@@ -49,15 +64,17 @@ namespace SpacerGamer
             {
                 Rectangle glow = Bounds;
                 glow.Inflate(8, 8);                                       // 8 px bigger on each side
-                spriteBatch.Draw(buttonTexture, glow, Color.Cyan * 0.35f);
+                spriteBatch.Draw(buttonTexture, glow, null, Color.Cyan * 0.35f, 0f, Vector2.Zero, Effects, 0f);
             }
 
             Color color = tint ?? (Selected ? Color.White : new Color(200, 200, 200));
-            spriteBatch.Draw(buttonTexture, Bounds, color);
+            spriteBatch.Draw(buttonTexture, Bounds, null, color, 0f, Vector2.Zero, Effects, 0f);
 
             Vector2 size = font.MeasureString(Label);
             Vector2 pos = Bounds.Center.ToVector2() - size / 2f;
             spriteBatch.DrawString(font, Label, new Vector2((int)pos.X, (int)pos.Y), Color.White);
+           
+            if (ShowBounds) DrawOutline(spriteBatch, Bounds, Color.Red);
         }
     }
 }
