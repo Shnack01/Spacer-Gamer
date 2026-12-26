@@ -19,6 +19,14 @@ enum GameState
     Controls
 }
 
+enum SettingsState
+{
+    Base,
+    Sound,
+    Graphis,
+    Controls
+}
+
 namespace SpacerGamer{
 public class PlayerData
 {
@@ -54,6 +62,7 @@ public class SpaceGame : Game, IParticleEmitter
     private GamePadState gamePadState;
     private GamePadState priorGamePadState;
     GameState currentState = GameState.MainMenu;
+    SettingsState settingsState = SettingsState.Base;
     private Spawning spawn;
     private GraphicsDeviceManager _graphics;
     public int screenWidth;
@@ -72,6 +81,9 @@ public class SpaceGame : Game, IParticleEmitter
     private Rectangle playButtonBounds = new Rectangle(200, 250, 300, 75);
     private Rectangle upgradeButtonBounds = new Rectangle(300, 350, 200, 75);
     private Rectangle settingsButtonBounds = new Rectangle(300, 350, 200, 75);
+    private Rectangle soundButtonBounds = new Rectangle(300, 150, 200, 75);
+    private Rectangle graphicsButtonBounds = new Rectangle(300, 250, 200, 75);
+    private Rectangle controlsButtonBounds = new Rectangle(300, 350, 200, 75);
     private Rectangle bigButtonBounds;
     private Rectangle medButtonBounds;
     private Rectangle playAgainButtonBounds;
@@ -95,6 +107,9 @@ public class SpaceGame : Game, IParticleEmitter
     private Texture2D medTexture;
     private MenuButton medButton;
     private MenuButton hugeButton;
+    private MenuButton soundButton;
+    private MenuButton graphicsButton;
+    private MenuButton controlsButton;
     private ScreenManager screenManager;
     private List<Missile> missiles = new List<Missile>();
     private const int VirtualWidth = 800;
@@ -104,6 +119,8 @@ public class SpaceGame : Game, IParticleEmitter
     private Vector2 _renderOffset = Vector2.Zero;
     private KeyboardState keyboardState;
     private KeyboardState priorKeyboardState;
+    private readonly Point[] resolutions = { new(800, 480), new(1200, 720), new(1600, 960), new(1920, 1080) };
+    private int resIndex = 0;
     
     private HashSet<WeaponBase> weapons = new HashSet<WeaponBase>
     {
@@ -143,7 +160,7 @@ public class SpaceGame : Game, IParticleEmitter
         foreach (var w in weapons)
             w.unlocked = w is SingleShot || playerData.UnlockedWeapons.Contains(w.GetType().Name);
         ship.weapon = weapons.FirstOrDefault(w => w.GetType().Name == playerData.EquippedWeapon) ?? ship.weapon;
-        
+        SetWindowResolution(resolutions[resIndex].X, resolutions[resIndex].Y, false);
         base.Initialize();
     }
     private void LaserFired(Vector2 shipPosition)
@@ -216,6 +233,7 @@ public class SpaceGame : Game, IParticleEmitter
         mainMenuButtonBounds = new Rectangle((GraphicsDevice.Viewport.Width - buttonWidth) / 6, (GraphicsDevice.Viewport.Height - buttonHeight + 100) / 2, buttonWidth, buttonHeight);
         bigButtonBounds = new Rectangle((GraphicsDevice.Viewport.Width - buttonWidth) / 2, (GraphicsDevice.Viewport.Height - buttonHeight - 200) / 2, buttonWidth, buttonHeight);
         medButtonBounds = new Rectangle((GraphicsDevice.Viewport.Width - buttonWidth) / 2, (GraphicsDevice.Viewport.Height - buttonHeight - 270) / 2, buttonWidth, buttonHeight);
+        
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         buttonTexture = new Texture2D(GraphicsDevice, 1, 1);
         staticEnemy = Content.Load<Texture2D>("EnemyShip");
@@ -253,8 +271,13 @@ public class SpaceGame : Game, IParticleEmitter
         medButton = new MenuButton("", medCenter, medTexture, 3f);
         Vector2 exitCenter = new Vector2(exitButtonBounds.Center.X, exitButtonBounds.Center.Y);
         exitButton = new MenuButton("Exit", exitCenter, exitButtonTexture, 3f);
-        Vector2 hugeCenter = new Vector2(bigButtonBounds.Center.X , bigButtonBounds.Center.Y + 100);
-        hugeButton = new MenuButton("Exit", hugeCenter, hugeTexture, 3f);
+        Vector2 soundCenter = new Vector2(soundButtonBounds.Center.X, soundButtonBounds.Center.Y);
+        soundButton = new MenuButton("Sound", soundCenter, menuButtontexture, 3f);
+        Vector2 graphisCenter = new Vector2(graphicsButtonBounds.Center.X, graphicsButtonBounds.Center.Y);
+        graphicsButton = new MenuButton("Graphics", graphisCenter, menuButtontexture, 3f);
+        Vector2 controlsCenter = new Vector2(controlsButtonBounds.Center.X, controlsButtonBounds.Center.Y);
+        controlsButton = new MenuButton("Controls", controlsCenter, menuButtontexture, 3f);
+        
     }
     public void SetWindowResolution(int width, int height, bool fullScreen = false)
     {
@@ -296,8 +319,8 @@ public class SpaceGame : Game, IParticleEmitter
     private void DrawScrollingBackground(bool scrolling = true)
     {
         float offset = scrolling ? bgScroll : 0f;
-        _spriteBatch.Begin(transformMatrix: Matrix.CreateTranslation(0, offset, 0),
-                        samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(transformMatrix: Matrix.CreateTranslation(0, bgScroll, 0) * _scaleMatrix,
+                   samplerState: SamplerState.PointClamp);
         _spriteBatch.Draw(_background, Vector2.Zero, Color.White);
         _spriteBatch.Draw(_background, new Vector2(0, -_background.Height), Color.White);
         _spriteBatch.End();
@@ -314,6 +337,9 @@ public class SpaceGame : Game, IParticleEmitter
         menuButton.UpdateHover(virtualMouse);
         exitButton.UpdateHover(virtualMouse);
         newGameButton.UpdateHover(virtualMouse);
+        soundButton.UpdateHover(virtualMouse);
+        controlsButton.UpdateHover(virtualMouse);
+        graphicsButton.UpdateHover(virtualMouse);
 
         if (currentState != GameState.GameOver)
         {
@@ -380,13 +406,28 @@ public class SpaceGame : Game, IParticleEmitter
     {
         priorGamePadState = gamePadState;
         gamePadState = GamePad.GetState(0);
-
-        if ((keyboardState.IsKeyUp(Keys.Escape) && priorKeyboardState.IsKeyDown(Keys.Escape)) ||
-            (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)) ||
-            (exitButtonBounds.Contains(virtualMouse) && leftClicked))
+        if(settingsState == SettingsState.Base)
         {
-            currentState = GameState.MainMenu;
+            if ((keyboardState.IsKeyUp(Keys.Escape) && priorKeyboardState.IsKeyDown(Keys.Escape)) ||
+                (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)) ||
+                (exitButtonBounds.Contains(virtualMouse) && leftClicked))
+                {
+                    currentState = GameState.MainMenu;
+                }
+            if((soundButtonBounds.Contains(virtualMouse) && leftClicked) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
+            {
+                settingsState = SettingsState.Sound;
+            }
+            else if((controlsButtonBounds.Contains(virtualMouse) && leftClicked) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
+            {
+                settingsState = SettingsState.Controls;
+            }
+            else if((graphicsButtonBounds.Contains(virtualMouse) && leftClicked) || (gamePadState.IsButtonDown(Buttons.Start) && priorGamePadState.IsButtonUp(Buttons.Start)))
+            {
+                settingsState = SettingsState.Graphis;
+            }
         }
+
 
         base.Update(gameTime);
         return;
@@ -702,10 +743,8 @@ public class SpaceGame : Game, IParticleEmitter
 
     DrawScrollingBackground(currentState != GameState.GameOver);   
 
-    _spriteBatch.Begin(
-        sortMode: SpriteSortMode.Deferred,
-        blendState: BlendState.AlphaBlend,
-        samplerState: SamplerState.PointClamp);
+    _spriteBatch.Begin(sortMode: SpriteSortMode.Deferred, blendState: BlendState.AlphaBlend,
+                   samplerState: SamplerState.PointClamp, transformMatrix: _scaleMatrix);
 
     if (currentState == GameState.MainMenu)
     {
@@ -732,10 +771,15 @@ public class SpaceGame : Game, IParticleEmitter
     }
     else if (currentState == GameState.Controls)
     {
+
         exitButton.Label = "Exit";
-        exitButton.Draw(_spriteBatch, _spriteFont, exitButtonTexture, Color.White);
-        hugeButton.Label = "Ship Controls: Move (WASD / Arrow Keys)\nFire Weapon: (Space)\nFire Missile: (F)\nThe boss's window can be broken with a missile";
-        hugeButton.Draw(_spriteBatch, _spriteFont, hugeTexture, Color.White);
+        exitButton.Draw(_spriteBatch, _spriteFont, exitButtonTexture);
+        if(settingsState == SettingsState.Base)
+        {
+            soundButton.Draw(_spriteBatch, _spriteFont, menuButtontexture);
+            graphicsButton.Draw(_spriteBatch, _spriteFont, menuButtontexture);
+            controlsButton.Draw(_spriteBatch, _spriteFont, menuButtontexture);
+        }
     }
     else if (currentState == GameState.GameOver)
     {
