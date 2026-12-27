@@ -35,6 +35,8 @@ public class PlayerData
     public int BestWave { get; set; }
     public string EquippedWeapon { get; set; } = "SingleShot";
     public List<string> UnlockedWeapons { get; set; } = new() { "SingleShot" };
+    public float MasterVolume {get; set;} = 10;
+    public int rIndex {get; set; }= 0;
     
 }
 public class SpaceGame : Game, IParticleEmitter
@@ -87,6 +89,8 @@ public class SpaceGame : Game, IParticleEmitter
     private Rectangle controlsButtonBounds = new Rectangle(300, 350, 200, 75);
     private Rectangle soundDownButtonBounds = new Rectangle(550, 100, 20, 75);
     private Rectangle soundUpButtonBounds = new Rectangle(650, 100, 20, 75);
+    private Rectangle resDownButtonBounds = new Rectangle(515, 100, 20, 75);
+    private Rectangle resUpButtonBounds = new Rectangle(690, 100, 20, 75);
     private Rectangle bigButtonBounds;
     private Rectangle medButtonBounds;
     private Rectangle playAgainButtonBounds;
@@ -118,6 +122,8 @@ public class SpaceGame : Game, IParticleEmitter
     private MenuButton controlsButton;
     private MenuButton soundDownButton;
     private MenuButton soundUpButton;
+    private MenuButton resDownButton;
+    private MenuButton resUpButton;
     private MenuButton backgroundBox;
     private ScreenManager screenManager;
     private List<Missile> missiles = new List<Missile>();
@@ -166,10 +172,12 @@ public class SpaceGame : Game, IParticleEmitter
         ship.MissileFired+= MissileFired;
         _engineParticle = new EngineParticle(this, this);
         Components.Add(_engineParticle);
+        resIndex = playerData.rIndex;
         foreach (var w in weapons)
             w.unlocked = w is SingleShot || playerData.UnlockedWeapons.Contains(w.GetType().Name);
         ship.weapon = weapons.FirstOrDefault(w => w.GetType().Name == playerData.EquippedWeapon) ?? ship.weapon;
         SetWindowResolution(resolutions[resIndex].X, resolutions[resIndex].Y, false);
+        MediaPlayer.Volume = playerData.MasterVolume;
         base.Initialize();
     }
     private void LaserFired(Vector2 shipPosition)
@@ -263,7 +271,7 @@ public class SpaceGame : Game, IParticleEmitter
         bossMusic = Content.Load<Song>("Bleh");
         missileTexture = Content.Load<Texture2D>("Missile");
         MediaPlayer.IsRepeating = true;
-        MediaPlayer.Volume = 0.8f;
+        MediaPlayer.Volume = playerData.MasterVolume;
         UpdateScaleMatrix();
         menuButtontexture = Content.Load<Texture2D>("Button");
         newGameTexture = Content.Load<Texture2D>("Button");
@@ -298,6 +306,12 @@ public class SpaceGame : Game, IParticleEmitter
         soundDownButton = new MenuButton("", soundDownCenter, leftButtonTexture, 2f);
         Vector2 backgroundCenter = new Vector2(backgroundBoxBounds.Center.X, backgroundBoxBounds.Center.Y);
         backgroundBox = new MenuButton("", backgroundCenter, backgroundBoxTexture, 3f);
+        Vector2 resUpCenter = new Vector2(resUpButtonBounds.Center.X, resUpButtonBounds.Center.Y);
+        resUpButton = new MenuButton("", resUpCenter, rightButtonTexture, 2f){
+            Effects = SpriteEffects.FlipHorizontally
+        };
+        Vector2 resDownCenter = new Vector2(resDownButtonBounds.Center.X, resDownButtonBounds.Center.Y);
+        resDownButton = new MenuButton("", resDownCenter, leftButtonTexture, 2f);
     }
     public void SetWindowResolution(int width, int height, bool fullScreen = false)
     {
@@ -347,7 +361,11 @@ public class SpaceGame : Game, IParticleEmitter
     }
     protected override void Update(GameTime gameTime)
     {
-        soundDownButton.SetPosition(new Vector2(560, 100), leftButtonTexture, 2f);
+        soundDownButtonBounds = new Rectangle(550, 100, 20, 75);
+
+        soundDownButton.SetPosition(new Vector2(soundDownButtonBounds.Center.X, soundDownButtonBounds.Center.Y), leftButtonTexture, 2f);
+
+        
        
         priorKeyboardState = keyboardState;
         keyboardState = Keyboard.GetState();
@@ -362,6 +380,8 @@ public class SpaceGame : Game, IParticleEmitter
         soundButton.UpdateHover(virtualMouse);
         controlsButton.UpdateHover(virtualMouse);
         graphicsButton.UpdateHover(virtualMouse);
+        
+
 
         if (currentState != GameState.GameOver)
         {
@@ -460,6 +480,36 @@ public class SpaceGame : Game, IParticleEmitter
                     settingsState = SettingsState.Base;
                 
                 }
+            if(settingsState == SettingsState.Sound)
+            {
+                if(soundDownButtonBounds.Contains(virtualMouse) && leftClicked){
+                    MediaPlayer.Volume -= .1f;
+                    playerData.MasterVolume = MediaPlayer.Volume;
+                    SaveManager.Save(playerData);
+                }
+                if(soundUpButtonBounds.Contains(virtualMouse) && leftClicked)
+                {
+                    MediaPlayer.Volume += .1f;
+                    playerData.MasterVolume = MediaPlayer.Volume;
+                    SaveManager.Save(playerData);
+                }
+            }
+            else if(settingsState == SettingsState.Graphis){
+                if(resDownButtonBounds.Contains(virtualMouse) && leftClicked  && resIndex > 0)
+                {
+                    resIndex -= 1;
+                    SetWindowResolution(resolutions[resIndex].X, resolutions[resIndex].Y, false);
+                    playerData.rIndex = resIndex;
+                    SaveManager.Save(playerData);
+                }
+                else if(resUpButtonBounds.Contains(virtualMouse) && leftClicked && resIndex < 3)
+                {
+                    resIndex += 1;
+                    SetWindowResolution(resolutions[resIndex].X, resolutions[resIndex].Y, false);
+                    playerData.rIndex = resIndex;
+                    SaveManager.Save(playerData);
+                }
+            }
         }
 
 
@@ -815,11 +865,28 @@ public class SpaceGame : Game, IParticleEmitter
             controlsButton.Draw(_spriteBatch, _spriteFont, menuButtontexture);
         }
         else if(settingsState == SettingsState.Sound)
-        {
+        { 
             backgroundBox.Draw(_spriteBatch, _spriteFont, backgroundBoxTexture);
             soundDownButton.Draw(_spriteBatch, _spriteFont, leftButtonTexture);
             soundUpButton.Draw(_spriteBatch, _spriteFont, rightButtonTexture);
-            _spriteBatch.DrawString(_spriteFont, $"{MediaPlayer.Volume * 10}", new Vector2(450, 100), Color.Blue);
+            string text = $"{Math.Round(MediaPlayer.Volume * 10)}";
+            Vector2 size = _spriteFont.MeasureString(text);
+            Vector2 spot = new Vector2(611, 137);
+            Vector2 pos = spot - size / 2f;
+            _spriteBatch.DrawString(_spriteFont, $"Music Volume", new Vector2(250, 120), Color.LightGray);
+            _spriteBatch.DrawString(_spriteFont, text, pos, Color.LightGray);
+        }
+        else if(settingsState == SettingsState.Graphis)
+        {
+            backgroundBox.Draw(_spriteBatch, _spriteFont, backgroundBoxTexture);
+            resDownButton.Draw(_spriteBatch, _spriteFont, leftButtonTexture);
+            resUpButton.Draw(_spriteBatch, _spriteFont, rightButtonTexture);
+             string text = $"{resolutions[resIndex].X}, {resolutions[resIndex].Y}";
+            Vector2 size = _spriteFont.MeasureString(text);
+            Vector2 spot = new Vector2(611, 137);
+            Vector2 pos = spot - size / 2f;
+            _spriteBatch.DrawString(_spriteFont, $"Resolution", new Vector2(250, 120), Color.LightGray);
+            _spriteBatch.DrawString(_spriteFont, text, pos, Color.LightGray);
         }
     }
     else if (currentState == GameState.GameOver)

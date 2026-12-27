@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/User/source/repos/Spacer-Gamer/Content/NewMotherShip.png</SourceFile>
-  <SourceTime>2026-12-01T10:59:27.7081027-06:00</SourceTime>
-  <DestFile>C:/Users/User/source/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/NewMotherShip.xnb</DestFile>
-  <DestTime>2026-12-26T12:37:55.0568331-06:00</DestTime>
+  <SourceFile>C:/Users/Isaac/repos/Spacer-Gamer/Content/NewMotherShip.png</SourceFile>
+  <SourceTime>2026-11-23T16:17:18.9996089-06:00</SourceTime>
+  <DestFile>C:/Users/Isaac/repos/Spacer-Gamer/Content/bin/DesktopGL/Content/NewMotherShip.xnb</DestFile>
+  <DestTime>2026-12-26T18:10:50.2561321-06:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-08-14T16:50:10-05:00</ImporterTime>
   <Processor>TextureProcessor</Processor>
